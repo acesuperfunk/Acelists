@@ -4,7 +4,8 @@
 ***
 
 1) Base application [ok]
-1.1) Create git page []
+1.1) Create git page [ok]
+1.2) Create makefile []
 2) Revisit help button to loop back to the app []
 2.1) Improve help message []
 3)Add more functions to the worldist creator []
