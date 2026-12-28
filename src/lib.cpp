@@ -10,6 +10,7 @@
 #include <thread>
 #include <algorithm> // for using transform
 #include <cctype> // for using toupper
+#include <vector> //for random capitalisation
 
 using string_t = std::string; //unused yet
 
@@ -232,12 +233,12 @@ std::string leet_o(const std::string& kword){ //leet O = 0
     return kword_tmp;
 }
 
-std::string leet_s(const std::string& kword){ //leet S = 5
+std::string leet_s(const std::string& kword){ //leet S = 2
     std::string kword_tmp { kword };
     try{
         for(auto& c : kword_tmp){
-            if(c == 's') c = '5';
-            else if(c == 'S') c = '5';
+            if(c == 's') c = '2';
+            else if(c == 'S') c = '2';
         }
     } catch (const std::exception& err){
         errorLog(1, nullstr);
@@ -256,7 +257,7 @@ std::string leet_full(const std::string& kword){ //syndiasmos olwn ton parapanw
                 case 'e': case 'E': c = '3'; break;
                 case 'i': case 'I': c = '1'; break;
                 case 'o': case 'O': c = '0'; break;
-                case 's': case 'S': c = '5'; break;
+                case 's': case 'S': c = '2'; break;
                 default: break;
             }
         }
@@ -267,6 +268,36 @@ std::string leet_full(const std::string& kword){ //syndiasmos olwn ton parapanw
     }
     return kword_tmp;
 }
+
+//---RANDOM CAPIT.---
+
+// Επιστρέφει όλες τις παραλλαγές με συνεχόμενα γράμματα κεφαλαία
+// (μήκος παραθύρου 1 έως len-1, sliding σε όλη τη λέξη)
+std::vector<std::string> slidingCapsVariants(const std::string& kword){
+    std::vector<std::string> variants;
+    size_t n = kword.size();
+    for(size_t len = 1; len < n; ++len){
+        for(size_t start = 0; start + len <= n; ++start){
+            std::string tmp = kword;
+            for(size_t k = start; k < start + len; ++k){
+                tmp[k] = static_cast<char>(std::toupper(static_cast<unsigned char>(tmp[k])));
+            }
+            variants.push_back(tmp);
+        }
+    }
+    return variants;
+}
+
+// Εφαρμόζει την παραπάνω σε όλη τη λίστα και προσθέτει τα νέα entries
+void applySlidingCaps(std::vector<std::string>& mainList){
+    std::vector<std::string> additions;
+    for(const auto& w : mainList){
+        auto vs = slidingCapsVariants(w);
+        additions.insert(additions.end(), vs.begin(), vs.end());
+    }
+    mainList.insert(mainList.end(), additions.begin(), additions.end());
+}
+
 
 std::string checkDate_inp(){
     std::string date_tmp { nullstr };
@@ -292,7 +323,7 @@ void helpSection(){
     std::cout << termcolor::bright_red << "     ▀  ▀ ·▀▀▀  ▀▀▀ .▀▀▀ ▀▀▀ ▀▀▀▀  ▀▀▀  ▀▀▀▀ " << std::endl;
     std::cout << termcolor::bright_magenta << "acelists " << termcolor::reset << "is a free, open source, " << termcolor::bright_cyan << "password wordlist generator" << std::endl;;
     std::cout << termcolor::reset << "currently in development!!" << std::endl;
-    std::cout << termcolor::bright_magenta << "version 1.14" << std::endl;
+    std::cout << termcolor::bright_magenta << "version 1.3" << std::endl;
     std::this_thread::sleep_for(std::chrono::milliseconds(350));
     std::cout << termcolor::bright_red << "\n\t    LEGAL NOTICE    \n" << std::endl;
     std::cout << termcolor::bright_red << "this script is not meant to be used for illegal activities such as unauthorised password cracking" << std::endl;

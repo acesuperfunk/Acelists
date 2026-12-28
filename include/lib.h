@@ -5,6 +5,7 @@
 #include <chrono>
 #include <thread>
 #include "termcolor.hpp" 
+#include <vector>
 
 enum CONSOLELOG_TYPES {
     STATIC,
@@ -38,7 +39,9 @@ std::string leet_a(const std::string& kword); //replaces a = 4
 std::string leet_e(const std::string& kword); //replaces e = 3
 std::string leet_i(const std::string& kword); //replaces i = 1
 std::string leet_o(const std::string& kword); //replaces o = 0
-std::string leet_s(const std::string& kword); //replaces s = 5
+std::string leet_s(const std::string& kword); //replaces s = 2
 std::string leet_full(const std::string& kword); //combinations of all the above
+std::vector<std::string> slidingCapsVariants(const std::string& kword); //random cap.
+void applySlidingCaps(std::vector<std::string>& mainList);
 
 #endif //LIB_H

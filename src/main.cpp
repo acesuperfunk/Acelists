@@ -5,7 +5,7 @@
 /    ▄█▀▀█ ██ ▄▄▐▀▀▪▄██▪  ▐█·▄▀▀▀█▄ ▐█.▪▄▀▀▀█▄ 
 /    ▐█ ▪▐▌▐███▌▐█▄▄▌▐█▌▐▌▐█▌▐█▄▪▐█ ▐█▌·▐█▄▪▐█ 
 /     ▀  ▀ ·▀▀▀  ▀▀▀ .▀▀▀ ▀▀▀ ▀▀▀▀  ▀▀▀  ▀▀▀▀  
-/                      v_1.22
+/                      v_1.3
 /
 /   ACELISTS is a command line password generator for linux.
 /   using keywords it generates multiple possible passwords.
@@ -81,6 +81,7 @@ int main() {
                     mainList.push_back(makefirstletterCapital(leet_e(main_tmp)));
                     mainList.push_back(addEx(leet_e(main_tmp)));
                     mainList.push_back(addEx(makefirstletterCapital(leet_e(main_tmp))));
+
                     mainList.push_back(leet_i(main_tmp));
                     mainList.push_back(makefirstletterCapital(leet_i(main_tmp)));
                     mainList.push_back(addEx(leet_i(main_tmp)));
@@ -114,7 +115,10 @@ int main() {
                         //
                         mainList.push_back(makefirstletterCapital(addNums1to9(main_tmp, i)));
                         mainList.push_back(makefirstletterCapital(addNums1to9cont(main_tmp, i)));
-                    } //must be moved
+                    }
+                    //random cap. without dates
+                    applySlidingCaps(mainList);
+                     //must be moved
                 } else{
                     break;
                 }
@@ -155,6 +159,7 @@ int main() {
                         temp = nullstr;
                     }
                 }
+                applySlidingCaps(mainList);
             } while(date_loop_flag == true);
         } catch(const std::bad_exception& error_loop2){
             errorLog(1, "");
