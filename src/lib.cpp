@@ -21,33 +21,30 @@ void print_animated(const std::string& text, int delay) {
     std::cout << std::endl;
 }
 
+//Errorlog types
+//Non-Fatal 0
+//Fatal 1*/
 void errorLog(int state, const std::string& text){
     //ALWAYS REMEMBER CERR STARTS NEXT LINE INCLUDE \n on end
     //Minor = yellow ~~~ 0
     //Fatal = red ~~~ 1
     if(state == 0) {
-        std::cout << termcolor::yellow << "error: " << termcolor::reset;
+        std::cout << termcolor::yellow << "(0_0) error: " << termcolor::reset;
         std::cerr << text << std::endl;
     } else if(state == 1) {
-        std::cout << termcolor::red << "fatal error: " << termcolor::reset;
+        std::cout << termcolor::red << "(0_^) fatal error: " << termcolor::reset;
         std::cerr << text << std::endl;
     }
-    //default:
-    //std::cerr << "Wrong state number";
 }
 
 
 
 void consoleLog(int type, const std::string& message) {
     if(type == STATIC) {
-        //std::cout << termcolor::bright_magenta;
-        std::cout << "[" << termcolor::bright_magenta << "*" << termcolor::reset << "] " << message << std::endl;
-        //std::cout << termcolor::reset;
-        //std::cout << termcolor::magenta << "[*] ";
-        //std::cout << message << termcolor::reset << std::endl;
+        std::cout << "[" << termcolor::bright_magenta << "(^_^)" << termcolor::reset << "] " << message << std::endl;
     } else if(type == NON_STATIC) {
         //message could be left blanc
-        std::cout << "[" << termcolor::bright_magenta << "~" << termcolor::reset << "] " << message << std::endl;
+        std::cout << "[" << termcolor::bright_magenta << "(-_-)" << termcolor::reset << "] " << message << std::endl;
         int i = 0;
         while(i<3) {
             std::cout << "." << std::flush;
@@ -76,24 +73,22 @@ void menu(bool isRepeated){
     //
     if(!isRepeated){
         logo_intro();
-        //consoleLog(NON_STATIC, ""); //Initial launch
-        consoleLog(STATIC, "\n(^_^) Welcome");
-        //credits and legal notice
-        consoleLog(STATIC, "----------MENU----------");
-        consoleLog(STATIC, "---wordlist generators---");
-        consoleLog(STATIC, "1) exhaustive");
-        consoleLog(STATIC, "2) quick");
-        consoleLog(STATIC, "---other---"); //continue to program
-        consoleLog(STATIC, "3) help"); //produce help message
-        consoleLog(STATIC, "0) bye"); //exit
+        std::cout << termcolor::bright_cyan << "Welcome" << termcolor::reset << std::endl;
+        std::cout << "------------" << termcolor::bright_cyan << "MENU" << termcolor::reset << "------------" << std::endl;
+        std::cout << "---wordlist generators---" << std::endl;
+        std::cout << termcolor::bright_magenta << "1)" << termcolor::reset << " exhaustive" << std::endl;
+        std::cout << termcolor::bright_magenta << "2)" << termcolor::reset << " quick" << std::endl;
+        std::cout << "---other---" << std::endl;
+        std::cout << termcolor::bright_magenta << "3)" << termcolor::reset << " help" << std::endl;
+        std::cout << termcolor::bright_magenta << "0)" << termcolor::reset << " exit" << std::endl;
     } else {
-        consoleLog(STATIC, "----------MENU----------");
-        consoleLog(STATIC, "---wordlist generators---");
-        consoleLog(STATIC, "1) exhaustive");
-        consoleLog(STATIC, "2) quick");
-        consoleLog(STATIC, "---other---"); //continue to program
-        consoleLog(STATIC, "3) help"); //produce help message
-        consoleLog(STATIC, "0) bye");
+        std::cout << "------------" << termcolor::bright_cyan << "MENU" << termcolor::reset << "------------" << std::endl;
+        std::cout << "---wordlist generators---" << std::endl;
+        std::cout << termcolor::bright_magenta << "1)" << termcolor::reset << " exhaustive" << std::endl;
+        std::cout << termcolor::bright_magenta << "2)" << termcolor::reset << " quick" << std::endl;
+        std::cout << "---other---" << std::endl;
+        std::cout << termcolor::bright_magenta << "3)" << termcolor::reset << " help" << std::endl;
+        std::cout << termcolor::bright_magenta << "0)" << termcolor::reset << " exit" << std::endl;
     }
 }
 
@@ -174,6 +169,103 @@ std::string addNums1to9cont(const std::string& kword, int func_i){
         //temp = std::string::append(std::to_string(j)); //faster less memory
     }
     return (kword+temp);
+}
+
+//apo dw kai pera arxizei to leetompourdelo 
+std::string leet_a(const std::string& kword){ //leet A = 4
+    std::string kword_tmp { kword };
+    try{
+        for(auto& c : kword_tmp){
+            if(c == 'a') c = '4';
+            else if(c == 'A') c = '4';
+        }
+    } catch (const std::exception& err){
+        errorLog(1, nullstr);
+        std::cerr << "" << err.what();
+        std::exit(1);
+    }
+    return kword_tmp;
+}
+
+std::string leet_e(const std::string& kword){ //leet E = 3
+    std::string kword_tmp { kword };
+    try{
+        for(auto& c : kword_tmp){
+            if(c == 'e') c = '3';
+            else if(c == 'E') c = '3';
+        }
+    } catch (const std::exception& err){
+        errorLog(1, nullstr);
+        std::cerr << "" << err.what();
+        std::exit(1);
+    }
+    return kword_tmp;
+}
+
+std::string leet_i(const std::string& kword){ //leet I = 1
+    std::string kword_tmp { kword };
+    try{
+        for(auto& c : kword_tmp){
+            if(c == 'i') c = '1';
+            else if(c == 'I') c = '1';
+        }
+    } catch (const std::exception& err){
+        errorLog(1, nullstr);
+        std::cerr << "" << err.what();
+        std::exit(1);
+    }
+    return kword_tmp;
+}
+
+std::string leet_o(const std::string& kword){ //leet O = 0
+    std::string kword_tmp { kword };
+    try{
+        for(auto& c : kword_tmp){
+            if(c == 'o') c = '0';
+            else if(c == 'O') c = '0';
+        }
+    } catch (const std::exception& err){
+        errorLog(1, nullstr);
+        std::cerr << "" << err.what();
+        std::exit(1);
+    }
+    return kword_tmp;
+}
+
+std::string leet_s(const std::string& kword){ //leet S = 5
+    std::string kword_tmp { kword };
+    try{
+        for(auto& c : kword_tmp){
+            if(c == 's') c = '5';
+            else if(c == 'S') c = '5';
+        }
+    } catch (const std::exception& err){
+        errorLog(1, nullstr);
+        std::cerr << "" << err.what();
+        std::exit(1);
+    }
+    return kword_tmp;
+}
+
+std::string leet_full(const std::string& kword){ //syndiasmos olwn ton parapanw
+    std::string kword_tmp { kword };
+    try{
+        for(auto& c : kword_tmp){
+            switch(c){
+                case 'a': case 'A': c = '4'; break;
+                case 'e': case 'E': c = '3'; break;
+                case 'i': case 'I': c = '1'; break;
+                case 'o': case 'O': c = '0'; break;
+                case 's': case 'S': c = '5'; break;
+                default: break;
+            }
+        }
+    } catch (const std::exception& err){
+        errorLog(1, nullstr);
+        std::cerr << "" << err.what();
+        std::exit(1);
+    }
+    return kword_tmp;
 }
 
 std::string checkDate_inp(){

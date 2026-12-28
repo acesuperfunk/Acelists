@@ -27,13 +27,18 @@ bool checkifFileExists(const std::string& filename);
 
 //in main funcs 
 std::string checkKeyword_inp(); //checks for input error
-std::string makeAllCaps(const std::string& kword); //make the kword all caps
+std::string makeAllCaps(const std::string& kword); //make the keyword all caps
 std::string makeReverse(const std::string& kword); //reverses the word
-std::string makefirstletterCapital(const std::string& kword); //pretty self explanatory dawg
-std::string addNums1to9(const std::string& kword, int func_i);
-std::string addNums1to9cont(const std::string& kword, int func_i);
-std::string checkDate_inp();
-std::string addEx(const std::string& kword);
-
+std::string makefirstletterCapital(const std::string& kword);  //makes the first letter capital
+std::string addNums1to9(const std::string& kword, int func_i); //adds singular numbers 
+std::string addNums1to9cont(const std::string& kword, int func_i); //adds continuus numbers
+std::string checkDate_inp(); 
+std::string addEx(const std::string& kword); //adds ! tp the end of each word (! different from leet_i)
+std::string leet_a(const std::string& kword); //replaces a = 4
+std::string leet_e(const std::string& kword); //replaces e = 3
+std::string leet_i(const std::string& kword); //replaces i = 1
+std::string leet_o(const std::string& kword); //replaces o = 0
+std::string leet_s(const std::string& kword); //replaces s = 5
+std::string leet_full(const std::string& kword); //combinations of all the above
 
 #endif //LIB_H

@@ -5,7 +5,7 @@
 /    ▄█▀▀█ ██ ▄▄▐▀▀▪▄██▪  ▐█·▄▀▀▀█▄ ▐█.▪▄▀▀▀█▄ 
 /    ▐█ ▪▐▌▐███▌▐█▄▄▌▐█▌▐▌▐█▌▐█▄▪▐█ ▐█▌·▐█▄▪▐█ 
 /     ▀  ▀ ·▀▀▀  ▀▀▀ .▀▀▀ ▀▀▀ ▀▀▀▀  ▀▀▀  ▀▀▀▀  
-/                      v_1.14
+/                      v_1.22
 /
 /   ACELISTS is a command line password generator for linux.
 /   using keywords it generates multiple possible passwords.
@@ -22,9 +22,6 @@
 #include <chrono>
 #include "../include/lib.h" 
 
-//Errorlog types
-//Non-Fatal 0
-//Fatal 1*/
 
 int main() {
     /*Menu and the animated logo is called by the getUserOpt func (found in lib.h>)*/
@@ -42,7 +39,7 @@ int main() {
     //main branch-------------------------------
     //Menu Option 1:
     if(uOpt==1){
-        std::cout << "(^-^ exhaustive mode selected)" << std::endl;
+        consoleLog(NON_STATIC, "exhaustive mode selected");
         std::this_thread::sleep_for(std::chrono::milliseconds(200));
         bool main_loop_flag { true }; //flag controlling the main loop
         std::string main_tmp { nullstr };
@@ -64,6 +61,7 @@ int main() {
                     mainList.push_back(main_tmp); //adds the original word to the list
                     mainList.push_back(addEx(main_tmp));
 
+                    // !! All functions are explained in lib.h !!
                     mainList.push_back(makeAllCaps(main_tmp)); //ads the word in all caps //*
                     mainList.push_back(addEx(makeAllCaps(main_tmp)));
 
@@ -72,6 +70,37 @@ int main() {
 
                     mainList.push_back(makefirstletterCapital(main_tmp));
                     mainList.push_back(addEx(makefirstletterCapital(main_tmp)));
+
+                    //leet
+                    mainList.push_back(leet_a(main_tmp));
+                    mainList.push_back(makefirstletterCapital(leet_a(main_tmp)));
+                    mainList.push_back(addEx(leet_a(main_tmp)));
+                    mainList.push_back(addEx(makefirstletterCapital(leet_a(main_tmp))));
+                    
+                    mainList.push_back(leet_e(main_tmp));
+                    mainList.push_back(makefirstletterCapital(leet_e(main_tmp)));
+                    mainList.push_back(addEx(leet_e(main_tmp)));
+                    mainList.push_back(addEx(makefirstletterCapital(leet_e(main_tmp))));
+                    mainList.push_back(leet_i(main_tmp));
+                    mainList.push_back(makefirstletterCapital(leet_i(main_tmp)));
+                    mainList.push_back(addEx(leet_i(main_tmp)));
+                    mainList.push_back(addEx(makefirstletterCapital(leet_i(main_tmp))));
+                    
+                    mainList.push_back(leet_o(main_tmp));
+                    mainList.push_back(makefirstletterCapital(leet_o(main_tmp)));
+                    mainList.push_back(addEx(leet_o(main_tmp)));
+                    mainList.push_back(addEx(makefirstletterCapital(leet_o(main_tmp))));
+
+                    mainList.push_back(leet_s(main_tmp));
+                    mainList.push_back(makefirstletterCapital(leet_s(main_tmp)));
+                    mainList.push_back(addEx(leet_s(main_tmp)));
+                    mainList.push_back(addEx(makefirstletterCapital(leet_s(main_tmp))));
+
+                    mainList.push_back(leet_full(main_tmp));
+                    mainList.push_back(makefirstletterCapital(leet_full(main_tmp)));
+                    mainList.push_back(addEx(leet_full(main_tmp)));
+                    mainList.push_back(addEx(makefirstletterCapital(leet_full(main_tmp))));
+
                     //mainList.push_back(addNums1to9(main_tmp));
                     for(int i=0;i<=10;i++){
                         mainList.push_back(addNums1to9(main_tmp, i));
@@ -147,7 +176,7 @@ int main() {
         }
 
     } else if (uOpt == 2){
-        std::cout << "(^-^ quick mode selected)" << std::endl;
+        consoleLog(NON_STATIC, "quick mode selected");
         std::this_thread::sleep_for(std::chrono::milliseconds(200));
         bool main_loop_flag { true }; //flag controlling the main loop
         std::string main_tmp { nullstr };
@@ -165,13 +194,32 @@ int main() {
                     main_loop_flag = false;
                 }
                 if(main_loop_flag){
-                    /*!!!! After every function you see the function repeated inside addEx func.
-                    This func (addEx) justs adds an <!>*/
                     mainList.push_back(main_tmp); //adds the original word to the list
                     mainList.push_back(addEx(main_tmp));
 
                     mainList.push_back(makefirstletterCapital(main_tmp));
                     mainList.push_back(addEx(makefirstletterCapital(main_tmp)));
+
+                    //leet
+                    mainList.push_back(leet_a(main_tmp));
+                    mainList.push_back(makefirstletterCapital(leet_a(main_tmp)));
+                    mainList.push_back(addEx(leet_a(main_tmp)));
+                    mainList.push_back(addEx(makefirstletterCapital(leet_a(main_tmp))));
+                    
+                    mainList.push_back(leet_e(main_tmp));
+                    mainList.push_back(makefirstletterCapital(leet_e(main_tmp)));
+                    mainList.push_back(addEx(leet_e(main_tmp)));
+                    mainList.push_back(addEx(makefirstletterCapital(leet_e(main_tmp))));
+                    mainList.push_back(leet_i(main_tmp));
+                    mainList.push_back(makefirstletterCapital(leet_i(main_tmp)));
+                    mainList.push_back(addEx(leet_i(main_tmp)));
+                    mainList.push_back(addEx(makefirstletterCapital(leet_i(main_tmp))));
+                    
+                    mainList.push_back(leet_o(main_tmp));
+                    mainList.push_back(makefirstletterCapital(leet_o(main_tmp)));
+                    mainList.push_back(addEx(leet_o(main_tmp)));
+                    mainList.push_back(addEx(makefirstletterCapital(leet_o(main_tmp))));
+
                     //mainList.push_back(addNums1to9(main_tmp));
                     for(int i=0;i<=10;i++){
                         mainList.push_back(addNums1to9(main_tmp, i));
