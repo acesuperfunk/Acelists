@@ -1,16 +1,16 @@
 <div align="center">
 
-```
+<pre style="color:#00e5ff;">
  ▄▄▄·  ▄▄· ▄▄▄ .▄▄▌  ▪  .▄▄ · ▄▄▄▄▄.▄▄ · 
 ▐█ ▀█ ▐█ ▌▪▀▄.▀·██•  ██ ▐█ ▀. •██  ▐█ ▀. 
 ▄█▀▀█ ██ ▄▄▐▀▀▪▄██▪  ▐█·▄▀▀▀█▄ ▐█.▪▄▀▀▀█▄
 ▐█ ▪▐▌▐███▌▐█▄▄▌▐█▌▐▌▐█▌▐█▄▪▐█ ▐█▌·▐█▄▪▐█
  ▀  ▀ ·▀▀▀  ▀▀▀ .▀▀▀ ▀▀▀ ▀▀▀▀  ▀▀▀  ▀▀▀▀ 
-```
+</pre>
 
 </div>
 
-# acelists 
+# <span style="color:#e879f9;">acelists</span>
 
 A free, open-source command-line C++ program that generates **custom password wordlists**.
 
@@ -18,17 +18,17 @@ A free, open-source command-line C++ program that generates **custom password wo
 
 ---
 
-## Features
+## <span style="color:#00e5ff;">Features</span>
 
-- **exhaustive** — an exhaustive wordlist with every possible combination
-- **quick** — a smaller, faster wordlist
+- <span style="color:#e879f9;">**exhaustive**</span> — an exhaustive wordlist with every possible combination
+- <span style="color:#e879f9;">**quick**</span> — a smaller, faster wordlist
 - keyword input 
 - important-date input, combined with the keywords
 - saves the final wordlist to a `.txt` file
 
 ---
 
-## Download & Run
+## <span style="color:#e879f9;">Download & Run</span>
 
 ```bash
 git clone <your-repository-URL>.git
@@ -47,4 +47,4 @@ sudo apt install g++
 
 ---
 
-Made with 🖤 in C++
+Made with <span style="color:#e879f9;">🖤</span> in <span style="color:#00e5ff;">C++</span>
