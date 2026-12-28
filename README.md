@@ -10,9 +10,9 @@
 
 </div>
 
-# acelists v1.14
+# acelists 
 
-A free, open-source command-line C++ program that generates **wordlists (lists of possible passwords)**.
+A free, open-source command-line C++ program that generates **custom password wordlists **.
 
 > ⚠️ **Legal notice:** not intended for unauthorized password cracking or any other illegal use. For educational purposes and legitimate testing only.
 
@@ -22,7 +22,7 @@ A free, open-source command-line C++ program that generates **wordlists (lists o
 
 - **exhaustive** — an exhaustive wordlist with every possible combination
 - **quick** — a smaller, faster wordlist
-- keyword input (repeat as many as you like, until you enter `0`)
+- keyword input 
 - important-date input, combined with the keywords
 - saves the final wordlist to a `.txt` file
 
