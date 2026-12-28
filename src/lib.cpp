@@ -1,5 +1,5 @@
-#include "lib.h"
-#include "bin/include/termcolor.hpp" 
+#include "../include/lib.h"
+#include "../include/termcolor.hpp" 
 #include <cstdlib>
 #include <iostream>
 //#include <fstream>
@@ -68,7 +68,7 @@ void logo_intro(){
     const std::string lgstr3 { "▄█▀▀█ ██ ▄▄▐▀▀▪▄██▪  ▐█·▄▀▀▀█▄ ▐█.▪▄▀▀▀█▄ \n"}; print_animated(lgstr3, animateDelay);
     const std::string lgstr4 { "▐█ ▪▐▌▐███▌▐█▄▄▌▐█▌▐▌▐█▌▐█▄▪▐█ ▐█▌·▐█▄▪▐█ \n"}; print_animated(lgstr4, animateDelay);
     const std::string lgstr5 { " ▀  ▀ ·▀▀▀  ▀▀▀ .▀▀▀ ▀▀▀ ▀▀▀▀  ▀▀▀  ▀▀▀▀  \n"}; print_animated(lgstr5, animateDelay);
-    const std::string lgstr6 { "      `\\^^^made by superfunk$$$$ \n"}; print_animated(lgstr6, animateDelay);
+    //const std::string lgstr6 { "      `\\^^^made by shurikkenn$$$$ \n"}; print_animated(lgstr6, animateDelay);
 }
 
 void menu(bool isRepeated){
@@ -76,17 +76,23 @@ void menu(bool isRepeated){
     //
     if(!isRepeated){
         logo_intro();
-        consoleLog(NON_STATIC, "launch innitiation..."); //Initial launch
-        consoleLog(STATIC, "\nWelcome");
+        //consoleLog(NON_STATIC, ""); //Initial launch
+        consoleLog(STATIC, "\n(^_^) Welcome");
         //credits and legal notice
-        consoleLog(STATIC, "-------------------");
-        consoleLog(STATIC, "1) Wordlist creator"); //continue to program
-        consoleLog(STATIC, "2) Help"); //produce help message
+        consoleLog(STATIC, "----------MENU----------");
+        consoleLog(STATIC, "---wordlist generators---");
+        consoleLog(STATIC, "1) exhaustive");
+        consoleLog(STATIC, "2) quick");
+        consoleLog(STATIC, "---other---"); //continue to program
+        consoleLog(STATIC, "3) help"); //produce help message
         consoleLog(STATIC, "0) bye"); //exit
     } else {
-        //on repeated logo no credits and no legal
-        consoleLog(STATIC, "1) Wordlist creator");
-        consoleLog(STATIC, "2) Help"); //produce help message
+        consoleLog(STATIC, "----------MENU----------");
+        consoleLog(STATIC, "---wordlist generators---");
+        consoleLog(STATIC, "1) exhaustive");
+        consoleLog(STATIC, "2) quick");
+        consoleLog(STATIC, "---other---"); //continue to program
+        consoleLog(STATIC, "3) help"); //produce help message
         consoleLog(STATIC, "0) bye");
     }
 }
@@ -100,7 +106,7 @@ short getUserOpt(){
         std::cerr << "cin fail on user opt";
         std::exit(1);
     }
-    while(uOpt <0 || uOpt > 2){
+    while(uOpt <0 || uOpt > 3){
         errorLog(0, "invalid menu option...\nplease choose from the menu");
         menu(true);
         consoleLog(USER_INPUT, "");
@@ -174,8 +180,8 @@ std::string checkDate_inp(){
     std::string date_tmp { nullstr };
     std::cin >> date_tmp;
     while(std::wcin.fail()) {
-        errorLog(0, "Input error..");
-        consoleLog(STATIC, "Try again...");
+        errorLog(0, "(0_0) input error..");
+        consoleLog(STATIC, "try again...");
         consoleLog(USER_INPUT, nullstr);
         std::cin >> date_tmp;
     }
@@ -187,10 +193,25 @@ std::string addEx(const std::string& kword){
 }
 
 void helpSection(){
-    std::cout << "\n\nacelists, part of the acenet software collections if free and can be \ndistributed without notice.\n\t\033[1mATTENTION \003[0m\n" << std::endl;
-    std::cout << "this script is incomplete and any modifications and help in its development\nis 100% welcome";
-    //std::cout << termcolor::bright_red << "\n\t\033 STATING THE OBVIOUS \003[0m\n" << std::endl;
-    std::cout << "this script is not meant to be used for illegal purposes and its creators dont bear any responsibility for any illegal actions performed by its users" << std::endl;
+    std::cout << termcolor::bright_red << "     ▄▄▄·  ▄▄· ▄▄▄ .▄▄▌  ▪  .▄▄ · ▄▄▄▄▄.▄▄ ·" << std::endl;
+    std::cout << termcolor::bright_grey << "    ▐█ ▀█ ▐█ ▌▪▀▄.▀·██•  ██ ▐█ ▀. •██  ▐█ ▀." << std::endl;
+    std::cout << termcolor::bright_red << "    ▄█▀▀█ ██ ▄▄▐▀▀▪▄██▪  ▐█·▄▀▀▀█▄ ▐█.▪▄▀▀▀█▄" << std::endl;
+    std::cout << termcolor::bright_grey << "    ▐█ ▪▐▌▐███▌▐█▄▄▌▐█▌▐▌▐█▌▐█▄▪▐█ ▐█▌·▐█▄▪▐█" << std::endl;
+    std::cout << termcolor::bright_red << "     ▀  ▀ ·▀▀▀  ▀▀▀ .▀▀▀ ▀▀▀ ▀▀▀▀  ▀▀▀  ▀▀▀▀ " << std::endl;
+    std::cout << termcolor::bright_magenta << "acelists " << termcolor::reset << "is a free, open source, " << termcolor::bright_cyan << "password wordlist generator" << std::endl;;
+    std::cout << termcolor::reset << "currently in development!!" << std::endl;
+    std::cout << termcolor::bright_magenta << "version 1.14" << std::endl;
+    std::this_thread::sleep_for(std::chrono::milliseconds(350));
+    std::cout << termcolor::bright_red << "\n\t    LEGAL NOTICE    \n" << std::endl;
+    std::cout << termcolor::bright_red << "this script is not meant to be used for illegal activities such as unauthorised password cracking" << std::endl;
+    std::this_thread::sleep_for(std::chrono::milliseconds(350));
+    std::cout << termcolor::reset << "-----features-----" << std::endl;
+    consoleLog(STATIC, "exhaustive");
+    std::cout << "--- exhaustive wordlist with all features enabled, all possible password combinations" << std::endl;
+    consoleLog(STATIC, "quick");
+    std::cout << "--- smaller, more efficient wordlist with less possible password combinations" << std::endl;
+    std::cout << "\n" << std::endl;
+    std::this_thread::sleep_for(std::chrono::milliseconds(500));
     std::cout << termcolor::reset;
 }
 

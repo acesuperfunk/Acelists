@@ -4,7 +4,7 @@
 #include <iostream>
 #include <chrono>
 #include <thread>
-#include "bin/include/termcolor.hpp" 
+#include "termcolor.hpp" 
 
 enum CONSOLELOG_TYPES {
     STATIC,
