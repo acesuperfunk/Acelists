@@ -12,7 +12,7 @@
 
 # acelists 
 
-A free, open-source command-line C++ program that generates **custom password wordlists **.
+A free, open-source command-line C++ program that generates **custom password wordlists**.
 
 > ⚠️ **Legal notice:** not intended for unauthorized password cracking or any other illegal use. For educational purposes and legitimate testing only.
 
