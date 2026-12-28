@@ -8,11 +8,13 @@
  ▀  ▀ ·▀▀▀  ▀▀▀ .▀▀▀ ▀▀▀ ▀▀▀▀  ▀▀▀  ▀▀▀▀ 
 ```
 
-# acelists
+</div>
 
-A free, open-source command-line C++ program that generates **custom password wordlists**.
+# acelists v1.14
 
-> ⚠️ **Legal notice:** not intended for unauthorized password cracking or any other illegal use. For educational purposes and authorised testing only.
+A free, open-source command-line C++ program that generates **wordlists (lists of possible passwords)**.
+
+> ⚠️ **Legal notice:** not intended for unauthorized password cracking or any other illegal use. For educational purposes and legitimate testing only.
 
 ---
 
@@ -20,7 +22,7 @@ A free, open-source command-line C++ program that generates **custom password wo
 
 - **exhaustive** — an exhaustive wordlist with every possible combination
 - **quick** — a smaller, faster wordlist
-- keyword input
+- keyword input (repeat as many as you like, until you enter `0`)
 - important-date input, combined with the keywords
 - saves the final wordlist to a `.txt` file
 
@@ -29,7 +31,7 @@ A free, open-source command-line C++ program that generates **custom password wo
 ## Download & Run
 
 ```bash
-git clone https://github.com/acesuperfunk/Acelists.git.git
+git clone <your-repository-URL>.git
 cd acelists
 make 
 make run
