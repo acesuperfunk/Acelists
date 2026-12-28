@@ -119,7 +119,8 @@ int main() {
                     break;
                 }
             } while(main_loop_flag == true);
-            consoleLog(STATIC, " (^_^) keywords succsessfuly logged\nproceding to dates..");
+            consoleLog(STATIC, "keywords succsessfuly logged!\n");
+            consoleLog(NON_STATIC, "proceding to dates..");
         } catch(const std::exception& error_kword_loop){
             errorLog(1, nullstr);
             std::cerr << "kwords input error" << error_kword_loop.what();
@@ -182,8 +183,6 @@ int main() {
         std::string main_tmp { nullstr };
         std::vector<std::string> mainList;
         std::cout << "\n";
-        consoleLog(NON_STATIC, "\033[3m (^-^) continuing to wordlist creator..\033[0m]");
-        
         consoleLog(STATIC, "enter keywords.\n\033[1m avoid non alphabetic characters(@,&,$,etc) and dates\003[0m\n\033[1m press <0> to stop adding.\033[0m");//basic output for input
         //Main input loup
         try{
