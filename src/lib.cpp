@@ -329,9 +329,10 @@ void helpSection(){
     std::cout << termcolor::bright_red << "this script is not meant to be used for illegal activities such as unauthorised password cracking" << std::endl;
     std::this_thread::sleep_for(std::chrono::milliseconds(350));
     std::cout << termcolor::reset << "-----features-----" << std::endl;
-    consoleLog(STATIC, "exhaustive");
+    std::cout << termcolor::bright_magenta << "exhaustive" << termcolor::reset << std::endl;
     std::cout << "--- exhaustive wordlist with all features enabled, all possible password combinations" << std::endl;
-    consoleLog(STATIC, "quick");
+    std::cout << termcolor::bright_red << "WARNING " << termcolor::reset << "exhaustive mode may create very " << termcolor::bright_red << "large" << termcolor::reset << " files!" << std::endl;    consoleLog(STATIC, "quick");
+    std::cout << termcolor::bright_magenta << "quick" << termcolor::reset << std::endl;
     std::cout << "--- smaller, more efficient wordlist with less possible password combinations" << std::endl;
     std::cout << "\n" << std::endl;
     std::this_thread::sleep_for(std::chrono::milliseconds(500));
