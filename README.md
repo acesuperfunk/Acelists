@@ -31,7 +31,7 @@ A free, open-source command-line C++ program that generates **custom password wo
 ## <span style="color:#e879f9;">Download & Run</span>
 
 ```bash
-git clone <your-repository-URL>.git
+git clone https://github.com/acesuperfunk/Acelists.git
 cd acelists
 make 
 make run
@@ -46,5 +46,3 @@ sudo apt install g++
 ```
 
 ---
-
-Made with <span style="color:#e879f9;">🖤</span> in <span style="color:#00e5ff;">C++</span>
