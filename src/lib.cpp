@@ -331,7 +331,7 @@ void helpSection(){
     std::cout << termcolor::reset << "-----features-----" << std::endl;
     std::cout << termcolor::bright_magenta << "exhaustive" << termcolor::reset << std::endl;
     std::cout << "--- exhaustive wordlist with all features enabled, all possible password combinations" << std::endl;
-    std::cout << termcolor::bright_red << "WARNING " << termcolor::reset << "exhaustive mode may create very " << termcolor::bright_red << "large" << termcolor::reset << " files!" << std::endl;    consoleLog(STATIC, "quick");
+    std::cout << termcolor::bright_red << "WARNING " << termcolor::reset << "exhaustive mode may create very " << termcolor::bright_red << "large" << termcolor::reset << " files!" << std::endl;
     std::cout << termcolor::bright_magenta << "quick" << termcolor::reset << std::endl;
     std::cout << "--- smaller, more efficient wordlist with less possible password combinations" << std::endl;
     std::cout << "\n" << std::endl;
